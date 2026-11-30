@@ -26,7 +26,8 @@ npm run build
 - 功能截图：替换 `public/images/screenshot-1.png` 至 `screenshot-4.png`，保持文件名不变
 - 品牌 Logo：`public/logo.png`
 
-宣传站使用 `./assets`、`./images` 相对资源路径，部署时请将 `dist` 放在站点根目录或子目录。
+宣传站使用站点根路径资源 `/assets`、`/images`，对应自定义域名
+`https://tili.vip/`。如部署到其他路径，请同步修改 Vite `base` 和页面资源地址。
 
 ## GitHub Pages
 
@@ -38,8 +39,37 @@ npm run build
 
 推送到 `main` 后，GitHub Actions 会自动构建并把 `dist` 部署到 GitHub Pages。
 
-如果使用项目 Pages 地址（`https://<user>.github.io/<repo>/`），当前 Vite
-`base: './'` 和页面内相对资源路径已经兼容；如果绑定自定义根域名，也可以直接部署 `dist`。
+## 独立域名
+
+GitHub Pages 自定义域名为：
+
+```text
+tili.vip
+```
+
+`public/CNAME` 已包含该域名，构建后会复制到 `dist/CNAME`。GitHub Pages 的
+`build_type` 已设置为 `workflow`，由本仓库 Actions 部署。
+
+DNS 需要将 `tili.vip` 的 A 记录指向 GitHub Pages：
+
+```text
+185.199.108.153
+185.199.109.153
+185.199.110.153
+185.199.111.153
+```
+
+如果使用 `www.tili.vip`，将其 CNAME 指向：
+
+```text
+xianliti2001.github.io
+```
+
+线上地址：
+
+```text
+https://tili.vip/
+```
 
 仓库地址：
 
